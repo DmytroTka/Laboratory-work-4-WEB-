@@ -71,6 +71,10 @@ header{
     width: 200px;
 }
 
+.menu a:hover{
+    color: grey;
+}
+
 .menu-button{
     margin-left: 80px;
     font-size: 20px;
@@ -170,6 +174,10 @@ main{
 
 .content-link{
     color: black;
+}
+
+.content-link:hover{
+    color: gray;
 }
 
 /* Footer styles */
