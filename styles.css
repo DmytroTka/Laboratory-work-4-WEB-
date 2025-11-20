@@ -1,0 +1,348 @@
+body{
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* Header styles */
+
+header{
+    width: 100%;
+    height: 80px;
+    background-color: white;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: space-around;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.menu-links-block{
+    width: 100%;
+    height: 100px;
+}
+
+/* Ховаємо чекбокс */
+.menu-toggle {
+    display: none;
+}
+
+/* Стилізація кнопки */
+.menu-button {
+    display: inline-block;
+    padding: 10px 15px;
+    background: white;
+    color: black;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 18px;
+    user-select: none;
+}
+
+/* Базовий стан меню — сховане */
+.menu {
+    display: none;
+    margin-top: 0px;
+    background-color: rgba(242, 242, 242, 0.97);
+    padding: 10px;
+    border-radius: 0px 0px 5px 5px;
+    width: 100%;
+    box-sizing: border-box;
+    position: absolute; /* меню "випадає" відносно header */
+    top: 100%; /* відразу під header */
+}
+
+/* Коли чекбокс активний — показуємо меню */
+.menu-toggle:checked + .menu-button + .menu {
+    /*display: block;*/
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu a {
+    display: block;
+    padding: 5px 0;
+    text-decoration: none;
+    text-align: center;
+    color: #333;
+    width: 200px;
+}
+
+.menu-button{
+    margin-left: 80px;
+    font-size: 20px;
+}
+
+.logo-title{
+    color: #808080;
+    margin-right: 80px;
+}
+
+/* Main block styles */
+
+main{
+    width: 100%;
+    box-sizing: border-box;
+    background: linear-gradient(
+        to bottom,
+        #F1C50E 0%,
+        #F1C50E 40%,
+        #0D244B 40%,
+        #0D244B 100%
+    );
+    padding-bottom: 80px;
+}
+
+.main-images-grid-container{
+    width: 80%;
+    margin-left: 10%;
+    padding-top: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    justify-items: center; /* горизонтальне центрування */
+    align-items: center;   /* вертикальне центрування */
+}
+
+.main-image-block{
+    height: 450px;
+    display: flex;
+    flex-direction: column; /* вертикальна вісь */
+}
+
+.main-image{
+    width: 250px;
+    height: 350px;
+    box-shadow: 5px -5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.first-main-image-div{
+    justify-content: flex-start;
+}
+
+.second-main-image-div{
+    justify-content: flex-end;
+}
+
+.third-main-image-div{
+    justify-content: flex-start;
+}
+
+.fourth-main-image-div{
+    justify-content: flex-end;
+}
+
+.main-content-grid-container{
+    width: 80%;
+    margin-left: 10%;
+    padding-top: 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    justify-items: center; /* горизонтальне центрування */
+    align-items: center;   /* вертикальне центрування */
+}
+
+.main-content-block{
+    width: 250px;
+    background-color: #F5F7FA;
+    border-radius: 10px;
+    box-sizing: border-box;
+    padding: 20px 10px 20px 10px;
+    box-shadow: 5px -5px 25px rgba(0, 0, 0, 0.3);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.content-image{
+    width: 80px;
+    height: 80px;
+}
+
+.content-description{
+    text-align: center;
+    color: #808080;
+    font-style: italic;
+}
+
+.content-link{
+    color: black;
+}
+
+/* Footer styles */
+
+footer{
+    width: 100%;
+    height: 160px;
+    background-color: #333333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-content-text{
+    color: #F2F2F2;
+    font-size: large;
+    text-align: center;
+    width: 600px;
+}
+
+@media (max-width: 1300px){
+    /* Main block */
+    .main-images-grid-container{
+        width: 100%;
+        margin-left: 0%;
+    }
+
+    .main-content-grid-container{
+        width: 100%;
+        margin-left: 0%;
+    }
+}
+@media (max-width: 1100px){
+    /* Header */
+    .menu a {
+        font-size: 1.2em;
+    }
+
+    /* Main block */
+    main{
+        padding-bottom: 0%;
+    }
+
+    .main-images-grid-container{
+        width: 60%;
+        margin-left: 20%;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .main-image-block{
+        height: 350px;
+        margin-bottom: 80px;
+    }
+
+    .main-content-grid-container{
+        width: 60%;
+        margin-left: 20%;
+        padding-top: 0px;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+    .main-content-block{
+        align-self: stretch;
+        margin-bottom: 80px;
+        font-size: 1.1em;
+    }
+
+    /* Footer */
+    .footer-content-text{
+        display: block;
+        width: 80%;
+        font-size: 1.1em;
+    }
+    
+}
+@media (max-width: 860px){
+    /* Header */
+    .menu a {
+        font-size: 1.3em;
+    }
+
+    /* Main block */
+    .main-images-grid-container{
+        width: 80%;
+        margin-left: 10%;
+    }
+
+    .main-content-grid-container{
+        width: 80%;
+        margin-left: 10%;
+    }
+
+    .main-content-block{
+        font-size: 1.3em;
+    }
+
+    /* Footer */
+    .footer-content-text{
+        display: block;
+        width: 80%;
+        font-size: 1.3em;
+    }
+}
+@media (max-width: 660px){
+    /* Header */
+    .menu a {
+        width: 150px;
+    }
+
+    /* Main block */
+    .main-images-grid-container{
+        width: 100%;
+        margin-left: 0;
+    }
+    .main-content-grid-container{
+        width: 100%;
+        margin-left: 0;
+    }
+}
+@media (max-width: 540px)
+{
+    /* Header */
+    .logo-title{
+        margin-left: 10px;
+    }
+
+    .menu-toggle:checked + .menu-button + .menu {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /*Main block*/      
+    .main-images-grid-container{
+        grid-template-columns: 1fr;
+    }
+    .main-content-grid-container{
+        grid-template-columns: 1fr;
+    }
+
+    .main-image{
+        width: 300px;
+        height: 370px;
+    }
+
+    .main-content-block{
+        width: 300px;
+    }
+    
+}
+@media (max-width: 420px){
+    /* Header */
+    .logo-title, .menu-button {
+        margin: 0;
+    }
+}
+
+@media (max-width: 310px){
+    /* Main block */
+    .main-image{
+        width: 90%;
+        margin-bottom: 10px;
+        margin-left: 5%;
+    }
+
+    .main-content-block{
+        width: 90%;
+    }
+
+    /* Footer */
+    footer{
+        height: 300px;
+    }
+}
